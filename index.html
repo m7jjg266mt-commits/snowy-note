@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Секретный Санта</title>
+<style>
+  body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #1a1a2e; color: #fff; }
+  .box { text-align: center; padding: 30px; background: #16213e; border-radius: 16px; }
+  input { padding: 10px; font-size: 16px; border-radius: 8px; border: none; text-align: center; }
+  button { padding: 10px 20px; font-size: 16px; border-radius: 8px; border: none; background: #e94560; color: #fff; cursor: pointer; margin-left: 8px; }
+  #result { margin-top: 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Введи код</h2>
+  <input type="text" id="codeInput" placeholder="4747">
+  <button onclick="check()">OK</button>
+  <div id="result"></div>
+</div>
+<script>
+function check() {
+  var code = document.getElementById('codeInput').value.trim();
+  var result = document.getElementById('result');
+  if (code === '4747') {
+    result.innerHTML = 'С Новым годом, котёнок! ❤️<br>Ты лучший. .';
+  } else {
+    result.innerHTML = 'Не то, подумай ещё раз';
+  }
+}
+</script>
+</body>
+</html>
