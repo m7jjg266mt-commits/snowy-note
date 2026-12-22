@@ -2,30 +2,152 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Секретный Санта</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Секретный Санта ❄️</title>
 <style>
-  body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #1a1a2e; color: #fff; }
-  .box { text-align: center; padding: 30px; background: #16213e; border-radius: 16px; }
-  input { padding: 10px; font-size: 16px; border-radius: 8px; border: none; text-align: center; }
-  button { padding: 10px 20px; font-size: 16px; border-radius: 8px; border: none; background: #e94560; color: #fff; cursor: pointer; margin-left: 8px; }
-  #result { margin-top: 20px; font-size: 18px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+  body::before {
+    content: "❄ ❅ ❆ ❄ ❅ ❆ ❄ ❅ ❆ ❄ ❅ ❆";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    font-size: 24px;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 40px;
+    animation: snow 15s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes snow {
+    0% { transform: translateY(-20px); }
+    100% { transform: translateY(110vh); }
+  }
+
+  .box {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 45px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    max-width: 420px;
+    width: 90%;
+    animation: fadeIn 1s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ffdde1, #ee9ca7, #ffdde1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 24px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  input {
+    padding: 14px 16px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    text-align: center;
+    width: 150px;
+    outline: none;
+    transition: 0.3s;
+  }
+  input::placeholder { color: rgba(255,255,255,0.4); }
+  input:focus {
+    border-color: #ee9ca7;
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 15px rgba(238,156,167,0.4);
+  }
+
+  button {
+    padding: 14px 24px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #ee9ca7, #d76d77);
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.25s;
+    box-shadow: 0 5px 15px rgba(215,109,119,0.4);
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(215,109,119,0.6); }
+  button:active { transform: scale(0.96); }
+
+  #result {
+    margin-top: 26px;
+    font-size: 19px;
+    line-height: 1.7;
+    min-height: 30px;
+    transition: 0.4s;
+  }
+  .success {
+    color: #ffdde1;
+    text-shadow: 0 0 20px rgba(238,156,167,0.7);
+    animation: pop 0.6s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .error { color: #ffb3b3; }
 </style>
 </head>
 <body>
 <div class="box">
-  <h2>Введи код</h2>
-  <input type="text" id="codeInput" placeholder="4747">
-  <button onclick="check()">OK</button>
+  <h2>Введи код ❄️</h2>
+  <p class="sub">Тут спрятано кое-что для тебя</p>
+  <div class="input-row">
+    <input type="text" id="codeInput" placeholder="••••">
+    <button onclick="check()">OK</button>
+  </div>
   <div id="result"></div>
 </div>
+
 <script>
 function check() {
   var code = document.getElementById('codeInput').value.trim();
   var result = document.getElementById('result');
   if (code === '4747') {
-    result.innerHTML = 'С Новым годом, котёнок! ❤️<br>Ты лучший. .';
+    result.className = 'success';
+    result.innerHTML = 'С Новым годом, котёнок! ❤️<br>Будь счастлив.<br>Ты самое лучшее, что у меня есть.<br>Спасибо тебе за всё.<br>Люблю тебя.';
   } else {
-    result.innerHTML = 'Не то, подумай ещё раз';
+    result.className = 'error';
+    result.innerHTML = 'Не то... подумай ещё раз';
   }
 }
 </script>
